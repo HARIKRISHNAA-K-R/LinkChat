@@ -15,7 +15,12 @@ app = Flask(__name__, template_folder="templates")
 
 app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024
 
-socketio = SocketIO(app)
+socketio = SocketIO(
+    app,
+    cors_allowed_origins=[
+        "https://linkchat-xdlu.onrender.com"
+    ]
+)
 
 # Temporary storage: files can disappear when the server restarts.
 UPLOAD_FOLDER = os.path.join(tempfile.gettempdir(), "livechat_uploads")
