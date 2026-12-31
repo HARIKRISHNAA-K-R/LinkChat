@@ -1,4 +1,9 @@
-const socket = io();
+const socket = io({
+  transports: ["websocket", "polling"],
+  reconnection: true,
+  reconnectionAttempts: 10,
+  reconnectionDelay: 2000
+});
 
 socket.on("connect", function () {
   console.log("Connected to server:", socket.id);
