@@ -50,7 +50,7 @@
 
 <div id="chatScreen" class="screen hidden">
 
-  <!-- Header -->
+  <!-- HEADER -->
 
   <div class="chat-header">
 
@@ -64,14 +64,34 @@
   </div>
 
 
-  <!-- Chat Messages -->
+  <!-- CHAT MESSAGES -->
 
   <div id="chatBox"></div>
 
 
-  <!-- Message Input -->
+  <!-- MESSAGE AND FILE INPUT -->
 
   <div class="input-row">
+
+    <!-- FILE INPUT -->
+
+    <input
+      type="file"
+      id="fileInput"
+      hidden
+    >
+
+    <!-- ATTACHMENT BUTTON -->
+
+    <button
+      type="button"
+      id="attachBtn"
+      onclick="selectFile()"
+      title="Share a file"
+      aria-label="Share a file"
+    >📎</button>
+
+    <!-- MESSAGE INPUT -->
 
     <input
       id="msgInput"
@@ -81,18 +101,23 @@
       autocomplete="off"
     >
 
-    <button id="sendBtn" onclick="sendMsg()">Send</button>
+    <!-- SEND BUTTON -->
+
+    <button
+      id="sendBtn"
+      onclick="sendMsg()"
+    >Send</button>
 
   </div>
 
 </div>
 
 
-<!-- SocketIO -->
+<!-- SOCKET.IO -->
 
 <script src="https://cdn.socket.io/4.3.2/socket.io.min.js"></script>
 
-<!-- Chat Script -->
+<!-- CHAT SCRIPT -->
 
 <script src="/static/script.js"></script>
 
