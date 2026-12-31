@@ -1,5 +1,16 @@
 const socket = io();
 
+socket.on("connect", function () {
+  console.log("Connected to server:", socket.id);
+});
+
+socket.on("connect_error", function (error) {
+  console.error("Socket connection failed:", error.message);
+});
+
+socket.on("disconnect", function (reason) {
+  console.log("Disconnected:", reason);
+});
 let roomID = "";
 let username = "";
 let sessionToken = "";
