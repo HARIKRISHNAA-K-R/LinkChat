@@ -1,3 +1,4 @@
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -11,7 +12,7 @@ body {
   height: 100vh;
 }
 
-/* Screens */
+/* SCREENS */
 
 .screen {
   width: 100%;
@@ -29,6 +30,7 @@ body {
   padding: 40px;
   border-radius: 14px;
   width: 320px;
+  max-width: calc(100% - 30px);
   margin: auto;
   margin-top: 120px;
   text-align: center;
@@ -68,6 +70,12 @@ body {
 
 .join-card button:hover {
   background: #2563eb;
+}
+
+.error-msg {
+  color: #f87171;
+  font-size: 13px;
+  margin-top: 10px;
 }
 
 /* CHAT PAGE */
@@ -141,6 +149,7 @@ body {
   padding: 10px 14px;
   border-radius: 10px;
   display: inline-block;
+  overflow-wrap: anywhere;
 }
 
 .msg-row.own .msg-bubble {
@@ -151,6 +160,45 @@ body {
   font-size: 10px;
   color: #94a3b8;
   margin-top: 2px;
+}
+
+/* FILE MESSAGES */
+
+.file-message {
+  min-width: 180px;
+  max-width: 280px;
+  text-align: left;
+  padding: 14px;
+  border: 1px solid #475569;
+  border-radius: 12px;
+}
+
+.file-name {
+  font-size: 14px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+  margin-bottom: 7px;
+}
+
+.file-size {
+  font-size: 12px;
+  color: #cbd5e1;
+  margin-bottom: 12px;
+}
+
+.file-download {
+  display: inline-block;
+  text-decoration: none;
+  background: #0f172a;
+  color: #93c5fd;
+  padding: 7px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.file-download:hover {
+  background: #334155;
 }
 
 /* SYSTEM MESSAGE */
@@ -169,15 +217,38 @@ body {
   padding: 12px;
   gap: 10px;
   background: #1e293b;
+  align-items: center;
 }
 
 #msgInput {
   flex: 1;
+  min-width: 0;
   padding: 10px;
   border-radius: 8px;
   border: none;
   background: #0f172a;
   color: white;
+}
+
+#attachBtn {
+  width: 42px;
+  min-width: 42px;
+  height: 40px;
+  border-radius: 8px;
+  border: none;
+  background: #334155;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+#attachBtn:hover {
+  background: #475569;
+}
+
+#attachBtn:disabled {
+  opacity: 0.5;
+  cursor: wait;
 }
 
 #sendBtn {
@@ -191,4 +262,39 @@ body {
 
 #sendBtn:hover {
   background: #2563eb;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+  .join-card {
+    margin-top: 80px;
+    padding: 28px 22px;
+  }
+
+  .chat-header {
+    padding: 12px;
+  }
+
+  #chatBox {
+    padding: 12px;
+  }
+
+  .msg-row {
+    max-width: 85%;
+  }
+
+  .input-row {
+    padding: 8px;
+    gap: 6px;
+  }
+
+  #attachBtn {
+    width: 38px;
+    min-width: 38px;
+  }
+
+  #sendBtn {
+    padding: 10px 12px;
+  }
 }
